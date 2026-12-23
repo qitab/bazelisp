@@ -106,7 +106,7 @@ on the setting of `--compilation_mode` (`-c`), which defaults to `fastbuild`:
 
 `-c`        | `speed` | `debug` | `safety` | `space` | `compilation-speed`
 ----------- | ------- | ------- | -------- | ------- | -------------------
-`fastbuild` | 1       | 2       | 3        | 1       | 1
+`fastbuild` | 1       | 2       | 2        | 1       | 1
 `opt`       | 3       | 0       | 0        | 1       | 1
 `dbg`       | 1       | 3       | 3        | 1       | 1
 
@@ -238,15 +238,6 @@ output
 ([`DefaultInfo.files`](https://docs.bazel.build/versions/master/skylark/lib/DefaultInfo.html#files))
 of `lisp_library`. For `lisp_binary` and `lisp_test`, the default output is the
 executable (same name as the target).
-
-If the flag `--//:additional_dynamic_load_outputs` is
-passed, `OutputGroupInfo` has the following additional fields:
-
-*   `deps_manifest` additionally contains a plaintext representation of the
-    target's transitive Lisp features (prefixed with `feature:`) and transitive
-    source files (prefixed with `src:`).
-*   `dynamic_library` contains a shared object file with the target's transitive
-    C++ dependencies.
 
 [Runfiles](https://docs.bazel.build/versions/master/skylark/rules.html#runfiles)
 ([`DefaultInfo.default_runfiles`](https://docs.bazel.build/versions/master/skylark/lib/DefaultInfo.html#default_runfiles))
